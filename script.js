@@ -19,6 +19,9 @@ function runSimulation() {
   // Get process data
   const num = parseInt(document.getElementById('numProcesses').value);
   processes = [];
+
+
+
   for (let i = 0; i < num; i++) {
     const arrival = parseInt(document.getElementById(`arrival${i}`).value);
     const burst = parseInt(document.getElementById(`burst${i}`).value);
@@ -29,13 +32,29 @@ function runSimulation() {
   let quantum = parseInt(document.getElementById('quantum').value) || 1;
 
   let schedule;
+
+
+
   if (algorithm === 'fcfs') schedule = fcfs(processes);
+
+
+
   else if (algorithm === 'sjf') schedule = sjf(processes);
   else if (algorithm === 'rr') schedule = roundRobin(processes, quantum);
 
   drawGantt(schedule);
+
+
+
   showResults(schedule);
+
+
+
 }
+
+
+
+
 
 // Placeholder for algorithms
 function fcfs(processes) { /* implement FCFS */ return []; }
