@@ -6,29 +6,57 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>CPU Scheduling Simulator</h1>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-title">CPU SCHEDULING</div>
+      <div class="hero-subtitle">SIMULATOR</div>
+    </header>
 
-  <div class="inputs">
-    <label>Number of Processes: <input type="number" id="numProcesses" min="1"></label>
-    <button onclick="generateProcessInputs()">Generate</button>
+    <main class="panel">
+      <section class="controls">
+        <div class="control-row">
+          <div class="pill pill--wide">
+            <span class="pill-label">Number of Processes:</span>
+            <input type="number" id="numProcesses" class="pill-input" min="1" value="3">
+          </div>
+          <button class="btn-pill" type="button" onclick="generateProcessInputs()">Generate</button>
+        </div>
+
+        <div class="control-row">
+          <div class="segmented" role="radiogroup" aria-label="Scheduling algorithm">
+            <input type="radio" id="alg-fcfs" name="algorithm" value="fcfs" checked>
+            <label for="alg-fcfs">FCFS</label>
+
+            <input type="radio" id="alg-sjf" name="algorithm" value="sjf">
+            <label for="alg-sjf">SJF</label>
+
+            <input type="radio" id="alg-rr" name="algorithm" value="rr">
+            <label for="alg-rr">RR</label>
+          </div>
+
+          <div class="pill">
+            <input type="number" id="quantum" class="pill-input" placeholder="Quantum" min="1" value="2">
+          </div>
+        </div>
+
+        <div class="control-row">
+          <button class="btn-primary" type="button" onclick="runSimulation()">Run Simulation</button>
+        </div>
+      </section>
+
+      <section class="content">
+        <form id="processForm" class="process-form"></form>
+
+        <div class="output">
+          <h2>Gantt Chart</h2>
+          <div id="ganttChart" class="gantt"></div>
+
+          <h2>Results</h2>
+          <div id="results"></div>
+        </div>
+      </section>
+    </main>
   </div>
-
-  <form id="processForm"></form>
-
-  <div class="algorithm-selection">
-    <label><input type="radio" name="algorithm" value="fcfs" checked> FCFS</label>
-    <label><input type="radio" name="algorithm" value="sjf"> SJF</label>
-    <label><input type="radio" name="algorithm" value="rr"> Round Robin</label>
-    <input type="number" id="quantum" placeholder="Quantum (RR only)" min="1">
-  </div>
-
-  <button onclick="runSimulation()">Run Simulation</button>
-
-  <h2>Gantt Chart</h2>
-  <div id="ganttChart" class="gantt"></div>
-
-  <h2>Results</h2>
-  <div id="results"></div>
 
   <script src="script.js"></script>
 </body>
